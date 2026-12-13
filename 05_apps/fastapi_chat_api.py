@@ -83,7 +83,7 @@ def chat(request: ChatRequest) -> dict:
     agents.messages.create(thread_id=thread_id, role="user", content=request.message)
     run = agents.runs.create_and_process(thread_id=thread_id, agent_id=STATE["agent_id"])
     if run.status == "failed":
-        raise HTTPException(status_code=502, detail=str(run.last_error))
+        raise HTTPException(status_code=502, detail="Model request failed")
 
     message = agents.messages.get_last_message_by_role(thread_id=thread_id, role="assistant")
     return {
@@ -117,9 +117,9 @@ def chat_stream(request: ChatRequest) -> StreamingResponse:
                         # Zwischenstand fuer die UI: "Agent nutzt ein Tool"
                         yield sse("step", {"type": getattr(event_data, "type", "")})
                     elif event_type == "thread.run.failed":
-                        yield sse("error", {"detail": str(event_data.last_error)})
-        except Exception as exc:
-            yield sse("error", {"detail": f"{type(exc).__name__}: {exc}"})
+                        yield sse("error", {"detail": "Model request failed"})
+        except Exception:
+            yield sse("error", {"detail": "Stream interrupted. Check the model connection."})
         yield sse("done", {})
 
     return StreamingResponse(
