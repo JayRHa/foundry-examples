@@ -72,7 +72,7 @@ opentelemetry-sdk==1.45.3
 opentelemetry-semantic-conventions==0.66b3
 opentelemetry-util-http==0.66b3
 packaging==26.4
-pandas==2.3.3
+pandas==3.1.2
 pillow==13.0.0
 propcache==0.5.4
 protobuf==7.37.0
