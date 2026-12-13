@@ -37,7 +37,7 @@ Two things make this different from a quickstart:
 
 - **All 37 examples were executed against a live Foundry project** (Sweden Central,
   Python 3.11) — including Azure AI Search, Grounding with Bing Search and Application
-  Insights. The pinned versions in `requirements.txt` are the tested ones.
+  Insights. The requirements specify minimum versions. The separate Python 3.12 snapshot is a dependency resolution, independent of the original live runs.
 - **The comments describe errors that actually happened during those runs**, not errors
   that could theoretically happen. Where an SDK is broken, it says so and shows the
   workaround.
@@ -67,6 +67,8 @@ Authentication is keyless throughout: `DefaultAzureCredential` picks up `az logi
 locally, a managed identity in Azure and a service principal in CI — no code change.
 
 ## Quickstart
+
+For a repeatable dependency set, use Python 3.12 on Linux x86-64 in a fresh virtual environment. From the repository root run `python -m pip install -r requirements.txt -c constraints-py312.txt`. The [December 2026 snapshot](constraints-py312.txt) includes transitive dependencies. It was checked with the package resolver. Cloud resources, model availability and permissions still need separate verification.
 
 ```bash
 git clone https://github.com/JayRHa/foundry-examples.git

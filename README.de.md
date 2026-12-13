@@ -35,10 +35,13 @@ python 01_basics/01_chat_completion.py
 
 > **Alle 37 Beispiele sind gegen ein echtes Foundry-Projekt ausgefuehrt worden**
 > (Sweden Central, Python 3.11) - inklusive Azure AI Search, Grounding with Bing
-> Search und Application Insights. Die Versionen in `requirements.txt` sind die
-> getesteten, und die Kommentare im Code beschreiben Fehler, die dabei
-> tatsaechlich aufgetreten sind - nicht solche, die theoretisch auftreten
-> koennten.
+> Search und Application Insights. Die Datei `requirements.txt` nennt Mindestversionen.
+> Die [separate Paketliste](constraints-py312.txt) wurde für Linux x86-64 mit Python 3.12
+> aufgelöst. Die früheren Live-Tests liefen mit Python 3.11.
+
+```sh
+python -m pip install -r requirements.txt -c constraints-py312.txt
+```
 
 ---
 
