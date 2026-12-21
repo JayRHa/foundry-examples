@@ -3,12 +3,12 @@
 # gesetzt, weil aeltere Releases teils andere Methodennamen haben.
 
 # --- Kern: Foundry Project + Agents ---------------------------------------
-azure-ai-projects>=2.3.0            # getestet: 2.3.0
+azure-ai-projects>=2.12.1            # getestet: 2.3.0
 azure-ai-agents>=1.2.0b5            # Preview noetig: McpTool gibt es in 1.1.0 nicht
 azure-identity>=1.25.0
 
 # --- Azure OpenAI / OpenAI-kompatible Aufrufe ------------------------------
-openai>=3.8.0                       # getestet: 3.8.0
+openai>=3.73.0                       # getestet: 3.8.0
 
 # --- Model Catalog (Llama, Mistral, Phi, Cohere, Grok, DeepSeek, ...) ------
 azure-ai-inference>=1.0.0b9
@@ -20,15 +20,15 @@ azure-search-documents>=12.0.0      # 12.x: AzureOpenAIVectorizer fuer den integ
 azure-ai-evaluation>=1.18.0
 
 # --- Observability ---------------------------------------------------------
-azure-monitor-opentelemetry>=1.8.0
+azure-monitor-opentelemetry>=1.8.13
 azure-core-tracing-opentelemetry>=1.0.0b13   # PFLICHT: ohne dieses Paket erzeugen
                                              # die Azure-SDKs keine OTel-Spans und
                                              # man sieht nur die eigenen.
-opentelemetry-sdk>=1.44.0
+opentelemetry-sdk>=1.46.2
 
 # --- Apps ------------------------------------------------------------------
-fastapi>=0.138.0
-uvicorn[standard]>=0.52.0
+fastapi>=0.168.3
+uvicorn[standard]>=0.58.0
 streamlit>=1.63.0
 rich>=15.0.0
 
